@@ -9,9 +9,11 @@ export * from './types';
  */
 export class GrepClient {
     private baseUrl: string;
+    private apiKey: string | null;
 
-    constructor(baseUrl: string = "https://data.udir.no/kl06/v201906") {
+    constructor(baseUrl: string = "https://data.udir.no/apim/kl06/v201906", apiKey: string | null = null) {
         this.baseUrl = baseUrl;
+        this.apiKey = apiKey;
     }
 
     /**
@@ -22,7 +24,9 @@ export class GrepClient {
         const url = `${this.baseUrl}/${cleanPath}`;
 
         try {
-            const response = await axios.get<T>(url);
+            const response = await axios.get<T>(url, {
+                headers: this.apiKey ? { 'Ocp-Apim-Subscription-Key': this.apiKey } : {}
+            });
             return response.data;
         } catch (error: any) {
             // Vi logger ikke feilen her lenger, for 404 er "forventet" i fallback-logikken

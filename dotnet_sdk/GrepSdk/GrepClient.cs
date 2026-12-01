@@ -9,16 +9,24 @@ public class GrepClient
     private readonly HttpClient _httpClient;
     private readonly string _baseUrl;
 
-    public GrepClient(string baseUrl = "https://data.udir.no/kl06/v201906")
+    public GrepClient(string baseUrl = "https://data.udir.no/apim/kl06/v201906", string apiKey = null)
     {
         _baseUrl = baseUrl.TrimEnd('/');
         _httpClient = new HttpClient();
+        if (!string.IsNullOrEmpty(apiKey))
+        {
+            _httpClient.DefaultRequestHeaders.Add("Ocp-Apim-Subscription-Key", apiKey);
+        }
     }
 
-    public GrepClient(HttpClient httpClient, string baseUrl = "https://data.udir.no/kl06/v201906")
+    public GrepClient(HttpClient httpClient, string baseUrl = "https://data.udir.no/apim/kl06/v201906", string apiKey = null)
     {
         _baseUrl = baseUrl.TrimEnd('/');
         _httpClient = httpClient;
+        if (!string.IsNullOrEmpty(apiKey) && !_httpClient.DefaultRequestHeaders.Contains("Ocp-Apim-Subscription-Key"))
+        {
+            _httpClient.DefaultRequestHeaders.Add("Ocp-Apim-Subscription-Key", apiKey);
+        }
     }
 
     private async Task<T> FetchAsync<T>(string path)

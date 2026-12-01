@@ -13,12 +13,27 @@ public class GrepClient {
     private final ObjectMapper objectMapper;
 
     public GrepClient() {
-        this("https://data.udir.no/kl06/v201906");
+        this("https://data.udir.no/apim/kl06/v201906", null);
     }
 
     public GrepClient(String baseUrl) {
+        this(baseUrl, null);
+    }
+
+    public GrepClient(String baseUrl, String apiKey) {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
-        this.httpClient = new OkHttpClient();
+        this.httpClient = new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    Request original = chain.request();
+                    if (apiKey != null) {
+                        Request request = original.newBuilder()
+                                .header("Ocp-Apim-Subscription-Key", apiKey)
+                                .build();
+                        return chain.proceed(request);
+                    }
+                    return chain.proceed(original);
+                })
+                .build();
         this.objectMapper = new ObjectMapper();
     }
 

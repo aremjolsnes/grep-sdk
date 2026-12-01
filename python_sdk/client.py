@@ -10,9 +10,11 @@ from .models import (
 T = TypeVar("T")
 
 class GrepClient:
-    def __init__(self, base_url: str = "https://data.udir.no/kl06/v201906"):
+    def __init__(self, base_url: str = "https://data.udir.no/apim/kl06/v201906", api_key: str = None):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
+        if api_key:
+            self.session.headers.update({"Ocp-Apim-Subscription-Key": api_key})
 
     def _fetch(self, path: str, model: Type[T]) -> T:
         """Hjelper for å hente data og validere mot Pydantic-modell."""
