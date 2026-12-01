@@ -9,7 +9,7 @@ public class GrepClient
     private readonly HttpClient _httpClient;
     private readonly string _baseUrl;
 
-    public GrepClient(string baseUrl = "https://data.udir.no/apim/kl06/v201906", string apiKey = null)
+    public GrepClient(string baseUrl = "https://data.udir.no/apim/kl06/v201906", string? apiKey = null)
     {
         _baseUrl = baseUrl.TrimEnd('/');
         _httpClient = new HttpClient();
@@ -19,7 +19,7 @@ public class GrepClient
         }
     }
 
-    public GrepClient(HttpClient httpClient, string baseUrl = "https://data.udir.no/apim/kl06/v201906", string apiKey = null)
+    public GrepClient(HttpClient httpClient, string baseUrl = "https://data.udir.no/apim/kl06/v201906", string? apiKey = null)
     {
         _baseUrl = baseUrl.TrimEnd('/');
         _httpClient = httpClient;
