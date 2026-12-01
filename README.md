@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.aremjolsnes:java_sdk:0.9.10'
+    implementation 'com.github.aremjolsnes:java_sdk:0.9.11'
 }
 *(See [java_sdk/README.md](java_sdk/README.md) for details)*
 
