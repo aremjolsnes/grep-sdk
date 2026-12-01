@@ -10,6 +10,13 @@
     <Authors>Are Mjølsnes</Authors>
     <Company>Are Mjølsnes</Company>
     <Description>Utviklerpakke for Grep (LK20/LK06)</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/aremjolsnes/grep-sdk</RepositoryUrl>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
