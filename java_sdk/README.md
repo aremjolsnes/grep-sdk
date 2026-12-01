@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.aremjolsnes:java_sdk:0.10.0'
+    implementation 'com.github.aremjolsnes:java_sdk:0.10.1'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 }
