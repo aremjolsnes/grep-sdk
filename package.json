@@ -21,6 +21,11 @@
   ],
   "author": "Are Mjølsnes",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aremjolsnes/grep-sdk.git"
+  },
+  "homepage": "https://github.com/aremjolsnes/grep-sdk#readme",
   "devDependencies": {
     "typescript": "^5.0.0",
     "@types/node": "^20.0.0"
